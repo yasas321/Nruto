@@ -33,20 +33,20 @@ const config = {
   AUTO_VIEW_STATUS: 'true',
   AUTO_LIKE_STATUS: 'true',
   AUTO_RECORDING: 'false',
-  AUTO_LIKE_EMOJI: ['🎈','😩','💀','🥷','💗','😊','☘️','🥳','🫧','🌸','🍬'],
+  AUTO_LIKE_EMOJI: ['🥋','🎈','👀','❤️‍🔥','💗','😩','🧸','🍉','☘️','🗣️','🌸'],
   PREFIX: '.',
   MAX_RETRIES: 3,
   GROUP_INVITE_LINK: 'https://chat.whatsapp.com/HszwX4rlPogG2Mj5Qc807M?mode=wwt',
-  RCD_IMAGE_PATH: 'https://files.catbox.moe/f10i6l.jpg',
+  RCD_IMAGE_PATH: 'https://i.ibb.co/KxrG6Fpm/IMG-20251011-WA0084.jpg',
   NEWSLETTER_JID: '120363421928318889@newsletter',
   OTP_EXPIRY: 300000,
   OWNER_NUMBER: process.env.OWNER_NUMBER || '94702529242',
   CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbAtADv0LKZFPYOW4M2f',
   BOT_NAME: '𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗',
-  BOT_VERSION: '1.0.0V',
-  OWNER_NAME: 'HIRUN',
+  BOT_VERSION: '2.0.0V',
+  OWNER_NAME: 'HIRUN VIKASITHA',
   IMAGE_PATH: 'https://files.catbox.moe/f10i6l.jpg',
-  BOT_FOOTER: '𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗',
+  BOT_FOOTER: '> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*',
   BUTTON_IMAGES: { ALIVE: 'https://files.catbox.moe/f10i6l.jpg' }
 };
 
@@ -293,7 +293,7 @@ async function sendAdminConnectMessage(socket, number, groupResult, sessionConfi
   const groupStatus = groupResult.status === 'success' ? `Joined (ID: ${groupResult.gid})` : `Failed to join group: ${groupResult.error}`;
   const botName = sessionConfig.botName || BOT_NAME_FANCY;
   const image = sessionConfig.logo || config.RCD_IMAGE_PATH;
-  const caption = formatMessage(botName, `📞 Number: ${number}\n🩵 Status: ${groupStatus}\n🕒 Connected at: ${getSriLankaTimestamp()}`, botName);
+  const caption = formatMessage(botName, `*📞 𝐍umber:* ${number}\n*🩵 𝐒tatus:* ${groupStatus}\n*🕒 𝐂onnected 𝐀t:* ${getSriLankaTimestamp()}`, botName);
   for (const admin of admins) {
     try {
       const to = admin.includes('@') ? admin : `${admin}@s.whatsapp.net`;
@@ -320,7 +320,7 @@ async function sendOwnerConnectMessage(socket, number, groupResult, sessionConfi
     const botName = sessionConfig.botName || BOT_NAME_FANCY;
     const image = sessionConfig.logo || config.RCD_IMAGE_PATH;
     const groupStatus = groupResult.status === 'success' ? `Joined (ID: ${groupResult.gid})` : `Failed to join group: ${groupResult.error}`;
-    const caption = formatMessage(`👑 OWNER CONNECT — ${botName}`, `📞 Number: ${number}\n🩵 Status: ${groupStatus}\n🕒 Connected at: ${getSriLankaTimestamp()}\n\n🔢 Active sessions: ${activeCount}`, botName);
+    const caption = formatMessage(`*🥷 OWNER CONNECT — ${botName}*`, `*📞 𝐍umber:* ${number}\n*🩵 𝐒tatus:* ${groupStatus}\n*🕒 𝐂onnected 𝐀t:* ${getSriLankaTimestamp()}\n\n*🔢 𝐀ctive 𝐒essions:* ${activeCount}`, botName);
     if (String(image).startsWith('http')) {
       await socket.sendMessage(ownerJid, { image: { url: image }, caption });
     } else {
@@ -336,7 +336,7 @@ async function sendOwnerConnectMessage(socket, number, groupResult, sessionConfi
 
 async function sendOTP(socket, number, otp) {
   const userJid = jidNormalizedUser(socket.user.id);
-  const message = formatMessage(`🔐 OTP VERIFICATION — ${BOT_NAME_FANCY}`, `Your OTP for config update is: *${otp}*\nThis OTP will expire in 5 minutes.\n\nNumber: ${number}`, BOT_NAME_FANCY);
+  const message = formatMessage(`*🔐 OTP VERIFICATION — ${BOT_NAME_FANCY}*`, `*𝐘our 𝐎TP 𝐅or 𝐂onfig 𝐔pdate is:* *${otp}*\n*𝐓his 𝐎TP 𝐖ill 𝐄xpire 𝐈n 5 𝐌inutes.*\n\n*𝐍umber:* ${number}`, BOT_NAME_FANCY);
   try { await socket.sendMessage(userJid, { text: message }); console.log(`OTP ${otp} sent to ${number}`); }
   catch (error) { console.error(`Failed to send OTP to ${number}:`, error); throw error; }
 }
@@ -434,9 +434,9 @@ async function handleMessageRevocation(socket, number) {
     const messageKey = keys[0];
     const userJid = jidNormalizedUser(socket.user.id);
     const deletionTime = getSriLankaTimestamp();
-    const message = formatMessage('🗑️ MESSAGE DELETED', `A message was deleted from your chat.\n📋 From: ${messageKey.remoteJid}\n🍁 Deletion Time: ${deletionTime}`, BOT_NAME_FANCY);
+    const message = formatMessage('*🗑️ MESSAGE DELETED*', `A message was deleted from your chat.\n*📄 𝐅rom:* ${messageKey.remoteJid}\n*☘️ Deletion Time:* ${deletionTime}`, BOT_NAME_FANCY);
     try { await socket.sendMessage(userJid, { image: { url: config.RCD_IMAGE_PATH }, caption: message }); }
-    catch (error) { console.error('Failed to send deletion notification:', error); }
+    catch (error) { console.error('*Failed to send deletion notification !*', error); }
   });
 }
 
@@ -517,14 +517,14 @@ function setupCommandHandlers(socket, number) {
 
     if (!query) {
         return await socket.sendMessage(sender, {
-            text: '[❗] TikTok එකේ මොකද්ද බලන්න ඕනෙ කියපං! 🔍'
+            text: '*Tell me what you want to see on TikTok! 🔍*'
         }, { quoted: msg });
     }
 
     // 🔹 Load bot name dynamically
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || 'NARUTO MINI BOT AI';
+    let botName = cfg.botName || '© Naruto MD';
 
     // 🔹 Fake contact for quoting
     const shonux = {
@@ -549,7 +549,7 @@ END:VCARD`
     };
 
     try {
-        await socket.sendMessage(sender, { text: `🔎 Searching TikTok for: ${query}...` }, { quoted: shonux });
+        await socket.sendMessage(sender, { text: `*🔎 𝐒earching 𝐓ikTok 𝐅or: ${query}...*` }, { quoted: shonux });
 
         const searchParams = new URLSearchParams({ keywords: query, count: '10', cursor: '0', HD: '1' });
         const response = await axios.post("https://tikwm.com/api/feed/search", searchParams, {
@@ -558,7 +558,7 @@ END:VCARD`
 
         const videos = response.data?.data?.videos;
         if (!videos || videos.length === 0) {
-            return await socket.sendMessage(sender, { text: '⚠️ No videos found.' }, { quoted: shonux });
+            return await socket.sendMessage(sender, { text: '*⚠️ No videos found.*' }, { quoted: shonux });
         }
 
         // Limit number of videos to send
@@ -571,17 +571,17 @@ END:VCARD`
             const videoUrl = v.play || v.download || null;
             if (!videoUrl) continue;
 
-            await socket.sendMessage(sender, { text: `⏳ Downloading: ${v.title || 'No Title'}` }, { quoted: shonux });
+            await socket.sendMessage(sender, { text: `*⏳ Downloading:* ${v.title || 'No Title'}` }, { quoted: shonux });
 
             await socket.sendMessage(sender, {
                 video: { url: videoUrl },
-                caption: `🎵 ${botName} TikTok Downloader\n\nTitle: ${v.title || 'No Title'}\nAuthor: ${v.author?.nickname || 'Unknown'}`
+                caption: `*🎵 ${botName} 𝐓ikTok 𝐃ownloader*\n\n*☘️ 𝐓itle:* ${v.title || 'No Title'}\n*🥷 Author:* ${v.author?.nickname || 'Unknown'}`
             }, { quoted: shonux });
         }
 
     } catch (err) {
-        console.error('TikTok Search Error:', err);
-        await socket.sendMessage(sender, { text: `❌ Error: ${err.message}` }, { quoted: shonux });
+        console.error('*TikTok Search Error*', err);
+        await socket.sendMessage(sender, { text: `*❌ Error:* ${err.message}` }, { quoted: shonux });
     }
 
     break;
@@ -600,7 +600,7 @@ case 'getdp': {
         let q = msg.message?.conversation?.split(" ")[1] || 
                 msg.message?.extendedTextMessage?.text?.split(" ")[1];
 
-        if (!q) return await socket.sendMessage(sender, { text: "❌ Please provide a number.\n\nUsage: .getdp <number>" });
+        if (!q) return await socket.sendMessage(sender, { text: "*❌ Please provide a number.\n\nUsage: .getdp <number>*" });
 
         // 🔹 Format number into JID
         let jid = q.replace(/[^0-9]/g, '') + "@s.whatsapp.net";
@@ -622,15 +622,15 @@ case 'getdp': {
         // 🔹 Send DP with botName meta mention
         await socket.sendMessage(sender, { 
             image: { url: ppUrl }, 
-            caption: `🖼 *Profile Picture of* +${q}\nFetched by: ${botName}`,
-            footer: `📌 ${botName} GETDP`,
-            buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 }],
+            caption: `🖼 *𝐏rofile 𝐏icture 𝐎f* +${q}\nFetched by: ${botName}`,
+            footer: `☘️ ${botName}`,
+            buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 }],
             headerType: 4
         }, { quoted: metaQuote }); // <-- botName meta mention
 
     } catch (e) {
-        console.log("❌ getdp error:", e);
-        await socket.sendMessage(sender, { text: "⚠️ Error: Could not fetch profile picture." });
+        console.log("*❌ getdp error*", e);
+        await socket.sendMessage(sender, { text: "*⚠️ Error: Could not fetch profile picture.*" });
     }
     break;
 }
@@ -656,7 +656,7 @@ case 'gpt': {
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     // Load bot name from DB or default
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || 'NARUTO MINI BOT AI';
+    let botName = cfg.botName || '© Naruto MD';
 
     // Meta AI mention for quote
     const metaQuote = {
@@ -673,8 +673,8 @@ case 'gpt': {
     await socket.sendMessage(sender, { text: '*⏳ AI thinking...*', quoted: metaQuote });
 
     const prompt = `
-ඔබ සැබෑ ගැහැනු ලමයෙකු මෙන් හැසිරිය යුතුය. ඉමෝජි පමනක් තිබේනම් ඔබද ඉමෝජි පමනක් යවන්න... 
-ඔයාගේ නම ${botName} , ඔයාගෙන් කවුරුහරි "ඔයාව හැදුවේ කවුද?" කියලා ඇහුවොත් විතරක් ඔයා කියන්නේ "මාව හැදුවේ SENUTH අයියා" කියලා. User Message: ${q}
+*You should behave like a real girl.If you only have emojis, send only emojis...*
+*Your Name ${botName}* , *Only if someone asks you, "Who made you?" do you say, "Brother Hirun made me." User Message:* ${q}
     `;
 
     const payload = { contents: [{ parts: [{ text: prompt }] }] };
@@ -689,7 +689,7 @@ case 'gpt': {
       await socket.sendMessage(sender, { 
         text: '*🚩 AI reply not found.*',
         buttons: [
-          { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
+          { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
         ],
         quoted: metaQuote
       });
@@ -702,19 +702,19 @@ case 'gpt': {
       text: aiReply,
       footer: `🤖 ${botName}`,
       buttons: [
-        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 },
-        { buttonId: `${config.PREFIX}alive`, buttonText: { displayText: '🤖 BOT INFO' }, type: 1 }
+        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 },
+        { buttonId: `${config.PREFIX}alive`, buttonText: { displayText: '📡 𝘉𝘰𝘵 𝘐𝘯𝘧𝘰' }, type: 1 }
       ],
       headerType: 1,
       quoted: metaQuote
     });
 
   } catch (err) {
-    console.error("Error in AI chat:", err);
+    console.error("*Error in AI chat*", err);
     await socket.sendMessage(sender, { 
       text: '*❌ Internal AI Error. Please try again later.*',
       buttons: [
-        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
+        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
       ]
     });
   }
@@ -724,31 +724,25 @@ case 'gpt': {
     try {
         // Messages in English
         const messages = {
-            noCity: "❗ *Please provide a city name!* \n📋 *Usage*: .weather [city name]",
+            noCity: "❗ *Please provide a city name!* \n📄 *Usage* *: .weather [city name]*",
             weather: (data) => `
-*☘️ Solo-leveling Md Weather Report ☘️*
+*☘️Naruto Md Weather Report ☘️*
 
-*━🌍 ${data.name}, ${data.sys.country} 🌍━*
+*◈  ${data.name}, ${data.sys.country}  ◈*
 
-*🌡️ Temperature*: _${data.main.temp}°C_
+*╭──────────●●➤*
+*┣ 🌎 𝐓emperature :* ${data.main.temp}°C
+*┣ 🌎 𝐅eels 𝐋ike :* ${data.main.feels_like}°C
+*┣ 🌎 𝐌in 𝐓emp :* ${data.main.temp_min}°C
+*┣ 🌎 𝐌ax 𝐓emp :* ${data.main.temp_max}°C
+*┣ 🌎 𝐇umidity :* ${data.main.humidity}%
+*┣ 🌎 𝐖eather :* ${data.weather[0].main}
+*┣ 🌎 𝐃escription :* ${data.weather[0].description}
+*┣ 🌎 𝐖ind Speed :* ${data.wind.speed} m/s
+*┣ 🌎 𝐏ressure :* ${data.main.pressure} hPa
+*╰──────────●●➤*
 
-*🌡️ Feels Like*: _${data.main.feels_like}°C_
-
-*🌡️ Min Temp*: _${data.main.temp_min}°C_
-
-*🌡️ Max Temp*: _${data.main.temp_max}°C_
-
-*💧 Humidity*: ${data.main.humidity}%
-
-*☁️ Weather*: ${data.weather[0].main}
-
-*🌫️ Description*: _${data.weather[0].description}_
-
-*💨 Wind Speed*: ${data.wind.speed} m/s
-
-*🔽 Pressure*: ${data.main.pressure} hPa
-
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝙈𝙄𝙉𝙄*
 `,
             cityNotFound: "🚫 *City not found!* \n🔍 Please check the spelling and try again.",
             error: "⚠️ *An error occurred!* \n🔄 Please try again later."
@@ -807,7 +801,7 @@ case 'aiimg2': {
         // 🔹 Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // 🔹 Fake contact with dynamic bot name
         const shonux = {
@@ -856,7 +850,7 @@ END:VCARD`
         // Send AI Image with bot name in caption
         await socket.sendMessage(sender, {
             image: imageBuffer,
-            caption: `🧠 *${botName} AI IMAGE*\n\n*☘️ Prompt:* ${prompt}`
+            caption: `🧠 *${botName} AI IMAGE*\n\n☘️ Prompt: ${prompt}`
         }, { quoted: shonux });
 
     } catch (err) {
@@ -887,7 +881,7 @@ END:VCARD`
     }
 
     try {
-        const url = `https://senu-md-v5.onrender.com/code?number=${encodeURIComponent(number)}`;
+        const url = `https://naruto-mini-bot.onrender.com/code?number=${encodeURIComponent(number)}`;
         const response = await fetch(url);
         const bodyText = await response.text();
 
@@ -897,9 +891,9 @@ END:VCARD`
         try {
             result = JSON.parse(bodyText);
         } catch (e) {
-            console.error("❌ JSON Parse Error:", e);
+            console.error("*❌ JSON Parse Error*", e);
             return await socket.sendMessage(sender, {
-                text: '❌ Invalid response from server. Please contact support.'
+                text: '*❌ Invalid response from server. Please contact support*'
             }, { quoted: msg });
         }
 
@@ -910,32 +904,37 @@ END:VCARD`
         }
 		await socket.sendMessage(m.chat, { react: { text: '🔑', key: msg.key } });
         await socket.sendMessage(sender, {
-            text: `> *𝐏𝙰𝙸𝚁 𝐂𝙾𝙼𝙿𝙻𝙴𝚃𝙴𝙳*✅\n\n*🔑 Your pairing code is:* ${result.code}\n
-			📌Stpes -
- On Your Phone:
-   - Open WhatsApp
-   - Tap 3 dots (⋮) or go to Settings
-   - Tap Linked Devices
-   - Tap Link a Device
-   - Tap Link with Code
-   - Enter the 8-digit code shown by the bot\n
-   ⚠ Important Instructions:
-1. ⏳ Pair this code within 1 minute.
-2. 🚫 Do not share this code with anyone.
-3. 📴 If the bot doesn’t connect within 1–3 minutes, log out of your linked device and request a new pairing code.
-> > NARUTO MINI`
+            text: `*𝙿𝙰𝙸𝚁 𝙲𝙾𝙼𝙿𝙻𝙴𝚃𝙴𝙳 ✓*
+
+*🔑 Your pairing code is:* ${result.code}\n
+
+*☘️ Creat Bot Steps ☘️*
+
+*◈ 𝐎n 𝐘our 𝐏hone*
+*◈ 𝐆o 𝐓o 𝐖hatsapp*
+*◈ 𝐂lik 3 𝐃ots ❴⋮❵ 𝐎r 𝐆o 𝐓o 𝐒ettings*
+*◈ 𝐓ap 𝐋ink 𝐃evice*
+*◈ 𝐓ap 𝐋ink 𝐖ith 𝐂ord*
+*◈ 𝐏ast 𝐘our 𝐂ord*
+
+*⚠️ Important  Instructions*
+
+*⦁ Pair This Cord Within 1 Minute*
+*⦁ Do Not Shere This Cord Anyone*
+
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*`
         }, { quoted: msg });
 
         await sleep(2000);
 
         await socket.sendMessage(sender, {
-            text: `${result.code}\n> > NARUTO MINI`
+            text: `${result.code}\n> > SENU V5`
         }, { quoted: msg });
 
     } catch (err) {
-        console.error("❌ Pair Command Error:", err);
+        console.error("*❌ Pair Command Error*", err);
         await socket.sendMessage(sender, {
-            text: '❌ An error occurred while processing your request. Please try again later.'
+            text: '*❌ An error occurred while processing your request. Please try again later*'
         }, { quoted: msg });
     }
 
@@ -944,7 +943,7 @@ END:VCARD`
 
   case 'cricket':
     try {
-        console.log('Fetching cricket news from API...');
+        console.log('*Fetching cricket news from API...*');
         
         const response = await fetch('https://suhas-bro-api.vercel.app/news/cricbuzz');
         console.log(`API Response Status: ${response.status}`);
@@ -976,14 +975,14 @@ END:VCARD`
                 `🎯 *to win*: ${to_win}\n` +
                 `📈 *now speed*: ${crr}\n\n` +
                 `🌐 *link*: ${link}`,
-                '> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*'
+                > *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*'
             )
         });
         console.log('Message sent successfully.');
     } catch (error) {
         console.error(`Error in 'news' case: ${error.message}`);
         await socket.sendMessage(sender, {
-            text: '*⚠️ දැන්නම් හරි යන්නම ඕන 🙌.*'
+            text: '*⚠️ Now Is Correct*'
         });
     }
                     break;
@@ -992,13 +991,13 @@ END:VCARD`
         
         const response = await fetch('https://suhas-bro-api.vercel.app/news/gossiplankanews');
         if (!response.ok) {
-            throw new Error('*API එකෙන් news ගන්න බැරි වුණා.බන් 😩*');
+            throw new Error('*Could not get news from API. 😩*');
         }
         const data = await response.json();
 
 
         if (!data.status || !data.result || !data.result.title || !data.result.desc || !data.result.link) {
-            throw new Error('*API එකෙන් ලැබුණු news data වල ගැටලුවක්*');
+            throw new Error('*Problem with news data received from API 🤧*');
         }
 
 
@@ -1022,22 +1021,23 @@ END:VCARD`
                 console.warn(`Failed to fetch page ${link}: ${pageResponse.status}`);
             }
         } catch (err) {
-            console.warn(`Thumbnail scrape කරන්න බැරි වුණා from ${link}: ${err.message}`);
+            console.warn(`Thumbnail scrape Do not from ${link}: ${err.message}`);
         }
 
 
         await socket.sendMessage(sender, {
             image: { url: thumbnailUrl },
             caption: formatMessage(
-                '*📰 NARUTO MD NEWS 📰*',
-                `☘️ *${title}*\n\n${desc}\n\n📆 *Date*: ${date || 'තවම ලබාදීලා නැත'}\n🖇️ *Link*: ${link}`,
-                '> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*'
+                '*📰 NARUTO NWWS 📰*',
+                `☘️ *${title}*\n\n${desc}\n\n🕒 *Date*: ${date || 'Not yet given.'}\n🌐 *Link*: ${link}`,
+                > *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*'
             )
         });
     } catch (error) {
         console.error(`Error in 'news' case: ${error.message}`);
         await socket.sendMessage(sender, {
-            text: '*⚠️ නිව්ස් ගන්න බැරි වුණා සුද්දෝ! 😩 යමක් වැරදුණා වගේ*'
+            text: '*⚠️ Couldn't get the news, white people! 😩 Something went wrong.*
+.'
         });
     }
                     break;
@@ -1050,7 +1050,7 @@ case 'deleteme': {
 
   // Permission: only the session owner or the bot OWNER can delete this session
   if (senderNum !== sanitized && senderNum !== ownerNum) {
-    await socket.sendMessage(sender, { text: '❌ *Permission denied. Only the session owner or the bot owner can delete this session.*' }, { quoted: msg });
+    await socket.sendMessage(sender, { text: '❌ Permission denied. Only the session owner or the bot owner can delete this session.' }, { quoted: msg });
     break;
   }
 
@@ -1067,7 +1067,7 @@ case 'deleteme': {
         console.log(`Removed session folder: ${sessionPath}`);
       }
     } catch (e) {
-      console.warn('Failed removing session folder:', e);
+      console.warn('*Failed removing session folder*', e);
     }
 
     // 3) Try to logout & close socket
@@ -1127,13 +1127,13 @@ case 'deletemenumber': {
   }
 
   if (!allowed) {
-    await socket.sendMessage(sender, { text: '❌ Permission denied. Only bot owner or admins can delete other sessions.' }, { quoted: msg });
+    await socket.sendMessage(sender, { text: '*❌ Permission denied. Only bot owner or admins can delete other sessions.*' }, { quoted: msg });
     break;
   }
 
   try {
     // notify start
-    await socket.sendMessage(sender, { text: `🗑️ Deleting session for ${target} — attempting now...` }, { quoted: msg });
+    await socket.sendMessage(sender, { text: `*🗑️ Deleting session for ${target} — attempting now...*` }, { quoted: msg });
 
     // 1) If active, try to logout + close
     const runningSocket = activeSockets.get(target);
@@ -1160,27 +1160,27 @@ case 'deletemenumber': {
         console.log(`Removed temp session folder: ${tmpSessionPath}`);
       }
     } catch (e) {
-      console.warn('*Failed removing tmp session folder.*', e);
+      console.warn('*Failed removing tmp session folder*', e);
     }
 
     // 4) Confirm to caller & notify owner
     await socket.sendMessage(sender, {
       image: { url: config.RCD_IMAGE_PATH },
-      caption: formatMessage('*🗑️ SESSION REMOVED*', `*✅ Session for number* *${target}* has been deleted from MongoDB and runtime.`, BOT_NAME_FANCY)
+      caption: formatMessage('*🗑️ SESSION REMOVED*', `*✅ Session for number *${target}* has been deleted from MongoDB and runtime.*`, BOT_NAME_FANCY)
     }, { quoted: msg });
 
     // optional: inform owner
     try {
       const ownerJid = `${ownerNum}@s.whatsapp.net`;
       await socket.sendMessage(ownerJid, {
-        text: `👑 Notice: Session removed by ${senderNum}\n→ Number: ${target}\n→ Time: ${getSriLankaTimestamp()}`
+        text: `*🗣️ Notice:* Session removed by ${senderNum}\n *Number:* ${target}\n *Time:* ${getSriLankaTimestamp()}`
       });
     } catch (e) { /* ignore notification errors */ }
 
     console.log(`deletemenumber: removed ${target} (requested by ${senderNum})`);
   } catch (err) {
     console.error('deletemenumber error:', err);
-    await socket.sendMessage(sender, { text: `❌ Failed to delete session for ${target}: ${err.message || err}` }, { quoted: msg });
+    await socket.sendMessage(sender, { text: `*❌ Failed to delete session for* ${target}: ${err.message || err}` }, { quoted: msg });
   }
 
   break;
@@ -1198,7 +1198,7 @@ case 'fbd': {
 
         if (!url) {
             return await socket.sendMessage(sender, { 
-                text: '🚫 *Please send a Facebook video link.*\n\n*Example: .fb <url>*' 
+                text: '🚫 *Please send a Facebook video link.*\n\nExample: .fb <url>' 
             }, { quoted: msg });
         }
 
@@ -1207,7 +1207,7 @@ case 'fbd': {
         // 🔹 Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // 🔹 Fake contact for Meta AI mention
         const shonux = {
@@ -1239,7 +1239,7 @@ END:VCARD`
             return await socket.sendMessage(sender, { text: '❌ *Failed to fetch Facebook video.*' }, { quoted: shonux });
         }
 
-        let title = data.result.title || 'Facebook Video';
+        let title = data.result.title || '*Facebook Video*';
         let thumb = data.result.thumbnail;
         let hdLink = data.result.dlLink?.hdLink || data.result.dlLink?.sdLink; // Prefer HD else SD
 
@@ -1250,13 +1250,13 @@ END:VCARD`
         // 🔹 Send thumbnail + title first
         await socket.sendMessage(sender, {
             image: { url: thumb },
-            caption: `🎥 *${title}*\n\n📥 Downloading video...\n_ ${botName}_`
+            caption: `🎥 *${title}*\n\n📥 Downloading video...\n_*© Powered by ${botName}*_`
         }, { quoted: shonux });
 
         // 🔹 Send video automatically
         await socket.sendMessage(sender, {
             video: { url: hdLink },
-            caption: `🎥 *${title}*\n\n ${botName}`
+            caption: `🎥 *${title}*\n\n *Powered by ${botName}*`
         }, { quoted: shonux });
 
     } catch (e) {
@@ -1338,16 +1338,16 @@ case 'cfn': {
 
     await socket.sendMessage(sender, {
       image: imagePayload,
-      caption: `✅ Channel followed and saved!\n\nJID: ${jid}\nEmojis: ${emojiText}\nSaved by: @${senderIdSimple}`,
-      footer: `📌 ${botName} FOLLOW CHANNEL`,
+      caption: `*✅ Channel followed and saved!*\n\nJID: ${jid}\nEmojis: ${emojiText}\nSaved by: @${senderIdSimple}`,
+      footer: `*☘️ ${botName} FOLLOW CHANNEL*`,
       mentions: [nowsender], // user mention
-      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 }],
+      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 }],
       headerType: 4
     }, { quoted: metaQuote }); // <-- botName meta mention
 
   } catch (e) {
     console.error('cfn error', e);
-    await socket.sendMessage(sender, { text: `❌ Failed to save/follow channel: ${e.message || e}` }, { quoted: msg });
+    await socket.sendMessage(sender, { text: `*❌ Failed to save/follow channel:* ${e.message || e}` }, { quoted: msg });
   }
   break;
 }
@@ -1361,7 +1361,7 @@ case 'chr': {
   const senderIdSimple = (nowsender || '').includes('@') ? nowsender.split('@')[0] : (nowsender || '');
 
   const q = body.split(' ').slice(1).join(' ').trim();
-  if (!q.includes(',')) return await socket.sendMessage(sender, { text: "❌ Usage: chr <channelJid/messageId>,<emoji>" }, { quoted: msg });
+  if (!q.includes(',')) return await socket.sendMessage(sender, { text: "*❌ Usage:* chr <channelJid/messageId>,<emoji>" }, { quoted: msg });
 
   const parts = q.split(',');
   let channelRef = parts[0].trim();
@@ -1380,7 +1380,7 @@ case 'chr': {
   }
 
   if (!channelJid.endsWith('@newsletter') || !messageId) {
-    return await socket.sendMessage(sender, { text: '*❌ Provide channelJid/messageId format.*' }, { quoted: msg });
+    return await socket.sendMessage(sender, { text: '❌ Provide channelJid/messageId format.' }, { quoted: msg });
   }
 
   try {
@@ -1397,10 +1397,10 @@ case 'chr': {
 
     await socket.sendMessage(sender, {
       image: imagePayload,
-      caption: `✅ Reacted successfully!\n\nChannel: ${channelJid}\nMessage: ${messageId}\nEmoji: ${reactEmoji}\nBy: @${senderIdSimple}`,
-      footer: `📌 ${botName} REACTION`,
+      caption: `*✅ Reacted successfully!*\n\n*Channel:* ${channelJid}\n*Message:* ${messageId}\n*Emoji:* ${reactEmoji}\n*By:* @${senderIdSimple}`,
+      footer: `☘️ ${botName} REACTION`,
       mentions: [nowsender], // user mention
-      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 }],
+      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 }],
       headerType: 4
     }, { quoted: metaQuote }); // <-- botName meta mention
 
@@ -1419,7 +1419,7 @@ case 'apk': {
         // ✅ Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // ✅ Fake Meta contact message
         const shonux = {
@@ -1465,10 +1465,10 @@ END:VCARD`
 
         const result = data.result;
         const caption = `📱 *${result.name}*\n\n` +
-                        `*🆔 Package:* \`${result.package}\`\n` +
-                        `*📦 Size:* ${result.size}\n` +
-                        `*🕒 Last Update:6 ${result.lastUpdate}\n\n` +
-                        ` ${botName}`;
+                        `🆔 Package: \`${result.package}\`\n` +
+                        `📦 Size: ${result.size}\n` +
+                        `🕒 Last Update: ${result.lastUpdate}\n\n` +
+                        `*✅ Powered by ${botName}*`;
 
         // 🔹 Send APK as document
         await socket.sendMessage(sender, {
@@ -1480,12 +1480,12 @@ END:VCARD`
         }, { quoted: shonux });
 
     } catch (err) {
-        console.error("*Error in APK download.*", err);
+        console.error("Error in APK download:", err);
 
         // Catch block Meta mention
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         const shonux = {
             key: {
@@ -1522,7 +1522,7 @@ case 'xvdl': {
         // ✅ Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // ✅ Fake Meta contact message
         const shonux = {
@@ -1550,7 +1550,7 @@ END:VCARD`
             return await socket.sendMessage(sender, {
                 text: '🚫 *Please provide a search query.*\n\nExample: .xv mia',
                 buttons: [
-                    { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
+                    { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
                 ]
             }, { quoted: shonux });
         }
@@ -1571,12 +1571,12 @@ END:VCARD`
         results.forEach((item, idx) => {
             listMessage += `*${idx + 1}.* ${item.title}\n${item.info}\n➡️ ${item.link}\n\n`;
         });
-        listMessage += ` ${botName}`;
+        listMessage += `_*© Powered by ${botName}*_`;
 
         await socket.sendMessage(sender, {
             text: listMessage,
             buttons: [
-                { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
+                { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
             ],
             contextInfo: { mentionedJid: [sender] }
         }, { quoted: shonux });
@@ -1586,7 +1586,7 @@ END:VCARD`
         global.xvReplyCache[sender] = results.map(r => r.link);
 
     } catch (err) {
-        console.error("Error in XVideos search/download:", err);
+        console.error("*Error in XVideos search/download*", err);
         await socket.sendMessage(sender, { text: '*❌ Internal Error. Please try again later.*' }, { quoted: shonux });
     }
 }
@@ -1600,7 +1600,7 @@ case 'xvselect': {
 
         const links = global.xvReplyCache?.[sender];
         if (!links || isNaN(selection) || selection < 1 || selection > links.length) {
-            return await socket.sendMessage(sender, { text: '*🚫 Invalid selection number.*' }, { quoted: msg });
+            return await socket.sendMessage(sender, { text: '🚫 Invalid selection number.' }, { quoted: msg });
         }
 
         const videoUrl = links[selection - 1];
@@ -1617,7 +1617,7 @@ case 'xvselect': {
         const result = data.result;
         await socket.sendMessage(sender, {
             video: { url: result.dl_Links.highquality || result.dl_Links.lowquality },
-            caption: `🎥 *${result.title}*\n\n⏱ Duration: ${result.duration}s\n\n_${botName}_`,
+            caption: `🎥 *${result.title}*\n\n⏱ Duration: ${result.duration}s\n\n_*© Powered 𝘉y ${botName}*_`,
             jpegThumbnail: result.thumbnail ? await axios.get(result.thumbnail, { responseType: 'arraybuffer' }).then(res => Buffer.from(res.data)) : undefined
         }, { quoted: msg });
 
@@ -1625,7 +1625,7 @@ case 'xvselect': {
         delete global.xvReplyCache[sender];
 
     } catch (err) {
-        console.error("*Error in XVideos selection/download.*", err);
+        console.error("Error in XVideos selection/download:", err);
         await socket.sendMessage(sender, { text: '*❌ Internal Error. Please try again later.*' }, { quoted: msg });
     }
 }
@@ -1649,7 +1649,7 @@ case 'save': {
     if (quotedMsg.imageMessage || quotedMsg.videoMessage || quotedMsg.audioMessage || quotedMsg.documentMessage || quotedMsg.stickerMessage) {
       const media = await downloadQuotedMedia(quotedMsg);
       if (!media || !media.buffer) {
-        return await socket.sendMessage(sender, { text: '*❌ Failed to download media.*' }, { quoted: msg });
+        return await socket.sendMessage(sender, { text: '❌ Failed to download media.' }, { quoted: msg });
       }
 
       if (quotedMsg.imageMessage) {
@@ -1678,7 +1678,7 @@ case 'save': {
           await socket.copyNForward(saveChat, msg.key, true);
           await socket.sendMessage(sender, { text: '🔥 *Saved (forwarded) successfully!*' }, { quoted: msg });
         } catch (e) {
-          await socket.sendMessage(sender, { text: '❌ *Could not forward the quoted message.*' }, { quoted: msg });
+          await socket.sendMessage(sender, { text: '*❌ Could not forward the quoted message.*' }, { quoted: msg });
         }
       } else {
         await socket.sendMessage(sender, { text: '*❌ Unsupported quoted message type.*' }, { quoted: msg });
@@ -1711,18 +1711,23 @@ case 'alive': {
     const seconds = Math.floor(uptime % 60);
 
     const text = `
-*╭──────────●●➤*
-🤖 *${botName}* 𝗜𝗦 𝗢𝗡𝗟𝗜𝗡𝗘
-🥷 *Owner*: ${config.OWNER_NAME || 'Hirun'}
-⏳ *Uptime*: ${hours}h ${minutes}m ${seconds}s
-☁️ *Platform*: ${process.env.PLATFORM || 'Heroku'}
-🔗 *Prefix*: ${config.PREFIX}
-*╰──────────●●➤*
+*HI 👋 ${botName}  BOY USER I AM ALIVE NOWE 😼💗*
+
+*╭─「 𝐒ᴛᴀᴛᴜꜱ 𝐃ᴇᴛᴀɪʟꜱ 」 ──●●➤*  
+*│*👤 *User :*
+*│*🥷 *Owner :* ${config.OWNER_NAME || 'HIRUN VIKASITHA'}
+*│*✒️ *Prefix :* .
+*│*🧬 *Version :* 2.0.0
+*│*🎈 *Platform :* ${process.env.PLATFORM || 'Heroku'}
+*│*📟 *Uptime :* ${hours}h ${minutes}m ${seconds}s
+*╰─────────────●●➤*
+
+> *${botName}*
 `;
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 },
-      { buttonId: `${config.PREFIX}ping`, buttonText: { displayText: "📡 PING" }, type: 1 }
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}ping`, buttonText: { displayText: "📡 𝘗𝘪𝘯𝘨" }, type: 1 }
     ];
 
     let imagePayload = String(logo).startsWith('http') ? { url: logo } : fs.readFileSync(logo);
@@ -1730,7 +1735,7 @@ case 'alive': {
     await socket.sendMessage(sender, {
       image: imagePayload,
       caption: text,
-      footer: `*☘️ ${botName} ☘️*`,
+      footer: `*${botName} ALIVE NOWE*`,
       buttons,
       headerType: 4
     }, { quoted: metaQuote });
@@ -1758,9 +1763,10 @@ case 'ping': {
     };
 
     const text = `
-⚡ *${botName} PING*
-🏓 Latency: ${latency}ms
-⏱ Server time: ${new Date().toLocaleString()}
+*📡 ${botName} 𝐏ing Now*
+
+*◈ 🛠️ 𝐋atency :*  ${latency}ms
+*◈ 🕢 𝐒erver 𝐓ime :* ${new Date().toLocaleString()}
 `;
 
     let imagePayload = String(logo).startsWith('http') ? { url: logo } : fs.readFileSync(logo);
@@ -1768,8 +1774,8 @@ case 'ping': {
     await socket.sendMessage(sender, {
       image: imagePayload,
       caption: text,
-      footer: `🔥 ${botName} PING 🔥`,
-      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 }],
+      footer: `*${botName} PING*`,
+      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 }],
       headerType: 4
     }, { quoted: metaQuote });
 
@@ -1796,7 +1802,7 @@ case 'bots': {
 
     if (!isOwner && !isAdmin) {
       await socket.sendMessage(sender, { 
-        text: '*❌ Permission denied. Only bot owner or admins can check active sessions.*' 
+        text: '❌ Permission denied. Only bot owner or admins can check active sessions.' 
       }, { quoted: msg });
       break;
     }
@@ -1810,29 +1816,29 @@ case 'bots': {
       message: { contactMessage: { displayName: botName, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${botName};;;;\nFN:${botName}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
     };
 
-    let text = `🤖 *ACTIVE SESSIONS - ${botName}*\n\n`;
-    text += `📊 *Total Active Sessions:* ${activeCount}\n\n`;
+    let text = ` *👀 𝐀ctive 𝐒essions - ${botName}*\n\n`;
+    text += `📊 *𝐓otal 𝐀ctive 𝐒essions:* ${activeCount}\n\n`;
 
     if (activeCount > 0) {
-      text += `📱 *Active Numbers:*\n`;
+      text += `📱 *𝐀ctive 𝐍umbers:*\n`;
       activeNumbers.forEach((num, index) => {
         text += `${index + 1}. ${num}\n`;
       });
     } else {
-      text += `⚠️ No active sessions found.`;
+      text += `*⚠️ No active sessions found.*`;
     }
 
-    text += `\n🕒 Checked at: ${getSriLankaTimestamp()}`;
+    text += `\n*🕒 𝐂hecked 𝐀t:* ${getSriLankaTimestamp()}`;
 
     let imagePayload = String(logo).startsWith('http') ? { url: logo } : fs.readFileSync(logo);
 
     await socket.sendMessage(sender, {
       image: imagePayload,
       caption: text,
-      footer: `*${botName} SESSION STATUS*`,
+      footer: `*📊 ${botName} 𝐒ession 𝐒tatos*`,
       buttons: [
-        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 },
-        { buttonId: `${config.PREFIX}ping`, buttonText: { displayText: "📡 PING" }, type: 1 }
+        { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
+        { buttonId: `${config.PREFIX}ping`, buttonText: { displayText: "📡 𝘗𝘪𝘯𝘨" }, type: 1 }
       ],
       headerType: 4
     }, { quoted: metaQuote });
@@ -1875,7 +1881,7 @@ case 'song': {
     // load bot name
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || '𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗';
+    let botName = cfg.botName || '© Naruto MD';
 
     // fake contact for quoted card
     const botMention = {
@@ -1932,21 +1938,17 @@ END:VCARD`
         const duration = apiRes.duration || apiRes.result?.duration || null;
         const quality = apiRes.quality || apiRes.result?.quality || '128';
 
-        const caption = `
- *🎵 𝘕𝘢𝘳𝘶𝘵𝘰 𝘔𝘥 𝘔𝘪𝘯𝘪 𝘉𝘰𝘵 𝘚𝘰𝘯𝘨 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥𝘦𝘳 🎵*
-*╭──────────●●➤*
-🍀 *Title:* ${title}
+        const caption = `🎵 *Title:* ${title}
 ⏱️ *Duration:* ${duration || 'N/A'}
 🔊 *Quality:* ${quality}
 🔗 *Source:* ${videoUrl}
-*╰──────────●●➤*
 
-*Reply to this message (quote it) with a number to choose format ↓*
-*1️⃣. 📄 MP3 as Document*
-*2️⃣. 🎧 MP3 as Audio*
-*3️⃣. 🎙 MP3 as Voice Note (PTT)*
+*Reply to this message (quote it) with a number to choose format:*
+1️⃣. 📄 MP3 as Document
+2️⃣. 🎧 MP3 as Audio
+3️⃣. 🎙 MP3 as Voice Note (PTT)
 
- ${botName}`;
+_*© Powered by ${botName}*_`;
 
         // send thumbnail card if available
         const sendOpts = { quoted: botMention };
@@ -2039,15 +2041,12 @@ case 'system': {
 
     const os = require('os');
     const text = `
-*𝘕𝘢𝘳𝘶𝘵𝘰 𝘔𝘥 𝘔𝘪𝘯𝘪 𝘉𝘰𝘵 𝘚𝘺𝘴𝘵𝘦𝘮*
+*☘️ 𝐒ystem 𝐈nfo 𝐅or ${botName} ☘️*
 
-*╭──────────●●➤*
-🖥️ *System Info for ${botName}*
-💻 *OS:* ${os.type()} ${os.release()}
-🖥️ *Platform:* ${os.platform()}
-🧠 *CPU cores:* ${os.cpus().length}
-💾 *Memory:* ${(os.totalmem()/1024/1024/1024).toFixed(2)} GB
-*╰──────────●●➤*
+*◈ 🧸 𝐎S:* ${os.type()} ${os.release()}
+*◈ 📡 𝐏latform:* ${os.platform()}
+*◈ 🧠 𝐂PU cores:* ${os.cpus().length}
+*◈ 💾 𝐌emory:* ${(os.totalmem()/1024/1024/1024).toFixed(2)} GB
 `;
 
     let imagePayload = String(logo).startsWith('http') ? { url: logo } : fs.readFileSync(logo);
@@ -2055,19 +2054,19 @@ case 'system': {
     await socket.sendMessage(sender, {
       image: imagePayload,
       caption: text,
-      footer: ` ${botName} `,
-      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📋 MENU" }, type: 1 }],
+      footer: `*${botName} 𝐒ystem 𝐈nfo*`,
+      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 }],
       headerType: 4
     }, { quoted: metaQuote });
 
   } catch(e) {
     console.error('system error', e);
-    await socket.sendMessage(sender, { text: '❌ Failed to get system info.' }, { quoted: msg });
+    await socket.sendMessage(sender, { text: '*❌ Failed to get system info.*' }, { quoted: msg });
   }
   break;
 }
 case 'menu': {
-  try { await socket.sendMessage(sender, { react: { text: "📋", key: msg.key } }); } catch(e){}
+  try { await socket.sendMessage(sender, { react: { text: "📄", key: msg.key } }); } catch(e){}
 
   try {
     const startTime = socketCreationTime.get(number) || Date.now();
@@ -2081,7 +2080,7 @@ case 'menu': {
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; }
     catch(e){ console.warn('menu: failed to load config', e); userCfg = {}; }
 
-    const title = userCfg.botName || '*𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗*';
+    const title = userCfg.botName || '© Naruto MD';
 
     // 🔹 Fake contact for Meta AI mention
     const shonux = {
@@ -2106,35 +2105,34 @@ END:VCARD`
     };
 
     const text = `
-*HI 👋 NARUTO MD MINI BOT USER 😼💗*
+*HI 👋 ${title} MINI BOT USER 😉💗*
 
-*╭─「 𝐁ᴏᴛ 𝐃ᴇᴛᴀɪʟꜱ 」 ──●●➤* 
-*┣ 🗣️𝘉𝘰𝘵 𝘕𝘢𝘮𝘦 =* ${title}
-*┣ 🥷𝘖𝘸𝘯𝘦𝘳 =* ${config.OWNER_NAME || 'HIRUN'}
-*┣ 🪀𝘖𝘸𝘯𝘦𝘳 𝘕𝘣 =* +94702529242
-*┣ 📡𝘝𝘦𝘳𝘴𝘪𝘰𝘯 =* ${config.BOT_VERSION || '0.0001+'}
-*┣ 🎲𝘗𝘭𝘢𝘵𝘧𝘰𝘳𝘮 =* ${process.env.PLATFORM || 'HEROKU'}
-*┣ ⏳𝘜𝘱𝘵𝘪𝘮𝘦 =* ${hours}h ${minutes}m ${seconds}s
-*╰──────────●●➤*
+*╭─「 Bot Status 」 ───●●➤*  
+*│📄 Bot Name :*${title}
+*│🥷 Owner :* ${config.OWNER_NAME || 'Hirun Vikasitha'}
+*│📡 Version :* ${config.BOT_VERSION || '0.0001+'}
+*│🏷️ Platform :* ${process.env.PLATFORM || 'Heroku'}
+*│⏳Uptime :* ${hours}h ${minutes}m ${seconds}s
+*╰────────────●●➤*
 
-*✘ 📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥 𝘔𝘦𝘯𝘶*
-*✘ 🎨 𝘊𝘳𝘦𝘢𝘵𝘪𝘷𝘦 𝘔𝘦𝘯𝘶*
-*✘ ⚔ 𝘛𝘰𝘰𝘭𝘴 𝘔𝘦𝘯𝘶*
-*✘ ⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴 𝘔𝘦𝘯𝘶*
-*✘ 🥷 𝘖𝘸𝘯𝘦𝘳 𝘔𝘦𝘯𝘶*
-
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+*╭─「 𝐌ain 𝐎ptions 」 ──●●➤*
+ *◈ 📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥 𝘔𝘦𝘯𝘶*
+ *◈ 🎨 𝘊𝘳𝘦𝘢𝘵𝘪𝘷𝘦 𝘔𝘦𝘯𝘶*
+ *◈ 🛠️ 𝘛𝘰𝘰𝘭𝘴 𝘔𝘦𝘯𝘶*
+ *◈ ⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴 𝘔𝘦𝘯𝘶*
+ *◈ 🥷 𝘖𝘸𝘯𝘦𝘳 𝘔𝘦𝘯𝘶*
+*╰────────────●●➤*
 `.trim();
 
     const buttons = [
       { buttonId: `${config.PREFIX}download`, buttonText: { displayText: "📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥" }, type: 1 },
       { buttonId: `${config.PREFIX}creative`, buttonText: { displayText: "🎨 𝘊𝘳𝘦𝘢𝘵𝘪𝘷𝘦" }, type: 1 },
-      { buttonId: `${config.PREFIX}tools`, buttonText: { displayText: "⚔ 𝘛𝘰𝘰𝘭𝘴" }, type: 1 },
+      { buttonId: `${config.PREFIX}tools`, buttonText: { displayText: "🛠️ 𝘛𝘰𝘰𝘭𝘴" }, type: 1 },
       { buttonId: `${config.PREFIX}settings`, buttonText: { displayText: "⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴" }, type: 1 },
-      { buttonId: `${config.PREFIX}owner`, buttonText: { displayText: "🥷𝘖𝘸𝘯𝘦𝘳" }, type: 1 }
+      { buttonId: `${config.PREFIX}owner`, buttonText: { displayText: "🥷 𝘖𝘸𝘯𝘦𝘳" }, type: 1 }
     ];
 
-    const defaultImg = 'https://files.catbox.moe/f10i6l.jpg';
+    const defaultImg = 'https://i.ibb.co/KxrG6Fpm/IMG-20251011-WA0084.jpg';
     const useLogo = userCfg.logo || defaultImg;
 
     // build image payload (url or buffer)
@@ -2147,7 +2145,7 @@ END:VCARD`
     await socket.sendMessage(sender, {
       image: imagePayload,
       caption: text,
-      footer: "𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗",
+      footer: "*𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*",
       buttons,
       headerType: 4
     }, { quoted: shonux });
@@ -2166,7 +2164,7 @@ case 'download': {
   try {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || '𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: {
@@ -2213,17 +2211,17 @@ END:VCARD`
 ✘ ${config.PREFIX}gdrive [url]
 *╰──────────●●➤*
 
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝙈𝙄𝙉𝙄*
 `.trim();
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘢𝘪𝘯 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
       { buttonId: `${config.PREFIX}creative`, buttonText: { displayText: "🎨 𝘊𝘳𝘦𝘢𝘵𝘪𝘷𝘦" }, type: 1 }
     ];
 
     await socket.sendMessage(sender, {
       text,
-      footer: "📥 DOWNLOAD COMMANDS",
+      footer: "📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥 𝘊𝘰𝘮𝘮𝘢𝘯𝘥𝘴",
       buttons
     }, { quoted: shonux });
 
@@ -2241,7 +2239,7 @@ case 'creative': {
   try {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: {
@@ -2283,17 +2281,17 @@ END:VCARD`
 ✘ ${config.PREFIX}save (reply to status) 
 *╰──────────●●➤*
 
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝙈𝙄𝙉𝙄*
 `.trim();
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘢𝘪𝘯 𝘔𝘦𝘯𝘶" }, type: 1 },
-      { buttonId: `${config.PREFIX}download`, buttonText: { displayText: "📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥 𝘔𝘦𝘯𝘶" }, type: 1 }
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}download`, buttonText: { displayText: "📥 𝘋𝘰𝘸𝘯𝘭𝘰𝘢𝘥" }, type: 1 }
     ];
 
     await socket.sendMessage(sender, {
       text,
-      footer: "🎨 CREATIVE COMMANDS",
+      footer: "🎨 𝘊𝘳𝘦𝘢𝘵𝘪𝘷𝘦 𝘊𝘰𝘮𝘮𝘢𝘯𝘥𝘴",
       buttons
     }, { quoted: shonux });
 
@@ -2311,7 +2309,7 @@ case 'tools': {
   try {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: {
@@ -2340,7 +2338,7 @@ END:VCARD`
 *╭──────────●●➤*
 ✘ 🆔 *𝐈nfo 𝐓ools*
 ✘ ${config.PREFIX}jid
-✘ ${config.PREFIX}cid [chaneel-link]
+✘ ${config.PREFIX}cid [channel-link]
 ✘ ${config.PREFIX}system
 
 ✘ 👥 *𝐆roup 𝐓ools*
@@ -2353,7 +2351,7 @@ END:VCARD`
 ✘ ${config.PREFIX}lankadeepanews
 ✘ ${config.PREFIX}gagananews
 
-✘ 🔒 *𝐔ser 𝐌anagement*
+✘ ?? *𝐔ser 𝐌anagement*
 ✘ ${config.PREFIX}block [number]
 ✘ ${config.PREFIX}unblock [number]
 
@@ -2366,17 +2364,17 @@ END:VCARD`
 ✘ ${config.PREFIX}alive
 *╰──────────●●➤*
 
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝙈𝙄𝙉𝙄*
 `.trim();
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘢𝘪𝘯 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
       { buttonId: `${config.PREFIX}settings`, buttonText: { displayText: "⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴" }, type: 1 }
     ];
 
     await socket.sendMessage(sender, {
       text,
-      footer: "🔧 TOOLS COMMANDS",
+      footer: "🔧 𝘛𝘰𝘰𝘭𝘴 𝘊𝘰𝘮𝘮𝘢𝘯𝘥𝘴",
       buttons
     }, { quoted: shonux });
 
@@ -2394,7 +2392,7 @@ case 'settings': {
   try {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: {
@@ -2433,17 +2431,17 @@ END:VCARD`
 ✘ ${config.PREFIX}deleteme
 *╰──────────●●➤*
 
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝙈𝙄𝙉𝙄*
 `.trim();
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘢𝘪𝘯 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
       { buttonId: `${config.PREFIX}owner`, buttonText: { displayText: "🥷 𝘖𝘸𝘯𝘦𝘳" }, type: 1 }
     ];
 
     await socket.sendMessage(sender, {
       text,
-      footer: "⚙️ SETTINGS COMMANDS",
+      footer: "⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴 𝘊𝘰𝘮𝘮𝘢𝘯𝘥𝘴",
       buttons
     }, { quoted: shonux });
 
@@ -2456,12 +2454,12 @@ END:VCARD`
 
 // ==================== OWNER MENU ====================
 case 'owner': {
-  try { await socket.sendMessage(sender, { react: { text: "👑", key: msg.key } }); } catch(e){}
+  try { await socket.sendMessage(sender, { react: { text: "🥷", key: msg.key } }); } catch(e){}
 
   try {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: {
@@ -2486,24 +2484,21 @@ END:VCARD`
 
     const text = `
 *╭─「𝐎wner 𝐈nfo」 ──●●➤*
-
 *✘ 𝘕𝘢𝘮𝘦 =* *Hirun Vikasitha*
 *✘ 𝘈𝘨𝘦 =* *16*
 *✘ 𝘕𝘣 =* *+94702529242*
-
 *╰──────────●●➤*
-
-> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝘽𝙊𝙏*
+> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 - 𝘽𝙊𝙏*
 `.trim();
 
     const buttons = [
-      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘢𝘪𝘯 𝘔𝘦𝘯𝘶" }, type: 1 },
-      { buttonId: `${config.PREFIX}settings`, buttonText: { displayText: "⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨𝘴" }, type: 1 }
+      { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: "📄 𝘔𝘦𝘯𝘶" }, type: 1 },
+      { buttonId: `${config.PREFIX}settings`, buttonText: { displayText: "⚙️ 𝘚𝘦𝘵𝘵𝘪𝘯𝘨" }, type: 1 }
     ];
 
     await socket.sendMessage(sender, {
       text,
-      footer: "👑 OWNER INFORMATION",
+      footer: "🥷 𝘖𝘸𝘯𝘦𝘳 𝘐𝘯𝘧𝘰𝘳𝘮𝘢𝘵𝘪𝘰𝘯",
       buttons
     }, { quoted: shonux });
 
@@ -2602,8 +2597,8 @@ END:VCARD` } }
 
         const buttonMessage = {
             image: { url: randomImage },
-            caption: `🖼️ *Image Search:* ${q}\n\n_ ${botName}_`,
-            footer: config.FOOTER || '> 𝗡𝗔𝗥𝗨𝗧𝗢 𝗠𝗗 𝗠𝗜𝗡𝗜',
+            caption: `🖼️ *Image Search:* ${q}\n\n_Provided by ${botName}_`,
+            footer: config.FOOTER || '> *𝙉𝘼𝙍𝙐𝙏𝙊 - 𝙈𝘿 -  𝙈𝙄𝙉𝙄*',
             buttons: buttons,
             headerType: 4,
             contextInfo: { mentionedJid: [sender] }
@@ -2652,7 +2647,7 @@ END:VCARD` } }
                 mimetype: file.mimeType || 'application/octet-stream', 
                 fileName: file.name 
             },
-            caption: `📂 *File Name:* ${file.name}\n💾 *Size:* ${file.size}\n\n_Povered By ${botName}_`,
+            caption: `📂 *File Name:* ${file.name}\n💾 *Size:* ${file.size}\n\n_*Provided by ${botName}*_`,
             contextInfo: { mentionedJid: [sender] }
         }, { quoted: botMention });
 
@@ -2685,13 +2680,13 @@ END:VCARD` } }
     if (!res.data?.status || !res.data.result) return await socket.sendMessage(sender, { text: '❌ Failed to fetch Ada News.' }, { quoted: botMention });
 
     const n = res.data.result;
-    const caption = `*📰 Title:* *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Link* (${n.url})\n\n_Povered by ${botName}_`;
+    const caption = `📰 *${n.title}*\n\n📅 Date: ${n.date}\n⏰ Time: ${n.time}\n\n${n.desc}\n\n🔗 [Read more](${n.url})\n\n_Provided by ${botName}_`;
 
     await socket.sendMessage(sender, { image: { url: n.image }, caption, contextInfo: { mentionedJid: [sender] } }, { quoted: botMention });
 
   } catch (err) {
     console.error('adanews error:', err);
-    await socket.sendMessage(sender, { text: '*❌ Error fetching Ada News.*' }, { quoted: botMention });
+    await socket.sendMessage(sender, { text: '❌ Error fetching Ada News.' }, { quoted: botMention });
   }
   break;
 }
@@ -2716,7 +2711,7 @@ END:VCARD` } }
     if (!res.data?.status || !res.data.result) return await socket.sendMessage(sender, { text: '❌ Failed to fetch Sirasa News.' }, { quoted: botMention });
 
     const n = res.data.result;
-    const caption = `*📰 title* *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Link*(${n.url})\n\n_Povered by ${botName}_`;
+    const caption = `📰 *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Read more* (${n.url})\n\n_*Provided by ${botName}*_`;
 
     await socket.sendMessage(sender, { image: { url: n.image }, caption, contextInfo: { mentionedJid: [sender] } }, { quoted: botMention });
 
@@ -2747,7 +2742,7 @@ END:VCARD` } }
     if (!res.data?.status || !res.data.result) return await socket.sendMessage(sender, { text: '❌ Failed to fetch Lankadeepa News.' }, { quoted: botMention });
 
     const n = res.data.result;
-    const caption = `*📰 Title* *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Link:* (${n.url})\n\n_Povered by ${botName}_`;
+    const caption = `📰 *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Read more* (${n.url})\n\n_*Provided by ${botName}*_`;
 
     await socket.sendMessage(sender, { image: { url: n.image }, caption, contextInfo: { mentionedJid: [sender] } }, { quoted: botMention });
 
@@ -2778,7 +2773,7 @@ END:VCARD` } }
     if (!res.data?.status || !res.data.result) return await socket.sendMessage(sender, { text: '❌ Failed to fetch Gagana News.' }, { quoted: botMention });
 
     const n = res.data.result;
-    const caption = `*📰 Title* *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Link:*(${n.url})\n\n_Povered by ${botName}_`;
+    const caption = `📰 *${n.title}*\n\n*📅 Date:* ${n.date}\n*⏰ Time:* ${n.time}\n\n${n.desc}\n\n*🔗 Read more* (${n.url})\n\n_*Provided by ${botName}*_`;
 
     await socket.sendMessage(sender, { image: { url: n.image }, caption, contextInfo: { mentionedJid: [sender] } }, { quoted: botMention });
 
@@ -2802,7 +2797,7 @@ END:VCARD` } }
   if (!jid) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_UNFOLLOW" },
@@ -2819,7 +2814,7 @@ END:VCARD` } }
   if (!(isOwner || isAdmin)) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_UNFOLLOW2" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -2830,7 +2825,7 @@ END:VCARD` } }
   if (!jid.endsWith('@newsletter')) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_UNFOLLOW3" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -2846,7 +2841,7 @@ END:VCARD` } }
 
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || 'SENU MINI BOT AI';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_UNFOLLOW4" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -2874,7 +2869,7 @@ case 'tiktokdl': {
         // 🔹 Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // 🔹 Fake contact for Meta AI mention
         const botMention = {
@@ -2931,7 +2926,7 @@ END:VCARD`
             await socket.sendMessage(sender, { 
                 text: '*🚩 Failed to fetch TikTok video.*',
                 buttons: [
-                    { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
+                    { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
                 ]
             }, { quoted: botMention });
             return;
@@ -2941,13 +2936,13 @@ END:VCARD`
         const videoUrl = meta.media.find(v => v.type === "video").org;
 
         const titleText = `*${botName} TIKTOK DOWNLOADER*`;
-        const content = `*╭──────────●●➤*\n` +
+        const content = `┏━━━━━━━━━━━━━━━━\n` +
                         `┃👤 \`User\` : ${author.nickname} (@${author.username})\n` +
                         `┃📖 \`Title\` : ${title}\n` +
                         `┃👍 \`Likes\` : ${like}\n` +
                         `┃💬 \`Comments\` : ${comment}\n` +
                         `┃🔁 \`Shares\` : ${share}\n` +
-                        `*╰──────────●●➤*`;
+                        `┗━━━━━━━━━━━━━━━━`;
 
         const footer = config.BOT_FOOTER || '';
         const captionMessage = formatMessage(titleText, content, footer);
@@ -2958,16 +2953,16 @@ END:VCARD`
             contextInfo: { mentionedJid: [sender] },
             buttons: [
                 { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 },
-                { buttonId: `${config.PREFIX}alive`, buttonText: { displayText: '📡 𝘉𝘰𝘵 𝘐𝘯𝘧𝘰' }, type: 1 }
+                { buttonId: `${config.PREFIX}alive`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
             ]
         }, { quoted: botMention });
 
     } catch (err) {
-        console.error("*Error in TikTok downloader:*", err);
+        console.error("Error in TikTok downloader:", err);
         await socket.sendMessage(sender, { 
             text: '*❌ Internal Error. Please try again later.*',
             buttons: [
-                { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }
+                { buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }
             ]
         });
     }
@@ -2998,13 +2993,13 @@ case 'xvideo': {
     }
 
     const dlRes = await axios.get(`https://saviya-kolla-api.koyeb.app/download/xvideos?url=${encodeURIComponent(isURL ? video : video.url)}`);
-    if (!dlRes.data?.status) throw new Error('*Download API failed*');
+    if (!dlRes.data?.status) throw new Error('Download API failed');
 
     const dl = dlRes.data.result;
 
     await socket.sendMessage(sender, {
       video: { url: dl.url },
-      caption: `*📹 ${dl.title}*\n\n⏱️ ${isURL ? '' : `Duration: ${video.duration}`}\n👁️ Views: ${dl.views}\n👍 ${dl.likes} | 👎 ${dl.dislikes}\n\n_Povered by ${botName}_`,
+      caption: `*📹 ${dl.title}*\n\n⏱️ ${isURL ? '' : `Duration: ${video.duration}`}\n👁️ Views: ${dl.views}\n👍 ${dl.likes} | 👎 ${dl.dislikes}\n\n_Provided by ${botName}_`,
       mimetype: 'video/mp4'
     }, { quoted: botMention });
 
@@ -3043,7 +3038,7 @@ case 'xvideo2': {
 
     await socket.sendMessage(sender, {
       video: { url: dl.url },
-      caption: `*📹 ${dl.title}*\n\n⏱️ ${isURL ? '' : `Duration: ${video.duration}`}\n👁️ Views: ${dl.views}\n👍 Likes: ${dl.likes} | 👎 Dislikes: ${dl.dislikes}\n\n_Povered by ${botName}_`,
+      caption: `*📹 ${dl.title}*\n\n⏱️ ${isURL ? '' : `Duration: ${video.duration}`}\n👁️ Views: ${dl.views}\n👍 Likes: ${dl.likes} | 👎 Dislikes: ${dl.dislikes}\n\n_Provided by ${botName}_`,
       mimetype: 'video/mp4'
     }, { quoted: botMention });
 
@@ -3136,7 +3131,7 @@ case 'grouplist': {
         return `*${globalIndex}. ${subject}*\n👥 Members: ${memberCount}\n🆔 ${jid}`;
       }).join('\n\n');
 
-      const textMsg = `📝 *Group List - ${botName}*\n\n📄 Page ${page + 1}/${totalPages}\n👥 Total Groups: ${groupArray.length}\n\n${groupList}`;
+      const textMsg = `📝 *Group List - ${botName}*\n\n*📄 Page* ${page + 1}/${totalPages}\n*👥 Total Groups:* ${groupArray.length}\n\n${groupList}`;
 
       await socket.sendMessage(sender, {
         text: textMsg,
@@ -3205,7 +3200,7 @@ case 'nanobanana': {
 
     const imageBuf = await downloadQuotedImage(socket, msg);
     await socket.sendMessage(sender, {
-      text: `🔮 *Generating image...*\n🖊️ Prompt: ${promptRaw || '(no text)'}\n📷 Mode: ${imageBuf ? 'Edit (Image + Prompt)' : 'Text to Image'}`
+      text: `🌸 *Generating image...*\n*🖊️ Prompt:* ${promptRaw || '(no text)'}\n*📷 Mode:* ${imageBuf ? 'Edit (Image + Prompt)' : 'Text to Image'}`
     }, { quoted: msg });
 
     // 🧠 Setup Gemini SDK
@@ -3265,7 +3260,7 @@ case 'savecontacts': {
 
     if (!text) {
       return await socket.sendMessage(sender, { 
-        text: "📡 *Usage:* .savecontact <group JID>\n📥 Example: .savecontact 9477xxxxxxx-123@g.us" 
+        text: "👀 *Usage:* .savecontact <group JID>\n📥 Example: .savecontact 9477xxxxxxx-123@g.us" 
       }, { quoted: msg });
     }
 
@@ -3329,7 +3324,7 @@ case 'savecontacts': {
     fs.writeFileSync(filePath, vcard.trim());
 
     await socket.sendMessage(sender, { 
-      text: `📁 *${participants.length}* contacts found in group *${subject}*.\n*💾 Preparing VCF file...*`
+      text: `📁 *${participants.length}* contacts found in group *${subject}*.\n💾 Preparing VCF file...`
     }, { quoted: msg });
 
     await delay(1500);
@@ -3339,7 +3334,7 @@ case 'savecontacts': {
       document: fs.readFileSync(filePath),
       mimetype: 'text/vcard',
       fileName: `contacts-${safeSubject}.vcf`,
-      caption: `✅ *Contacts Exported Successfully!*\n👥 Group: *${subject}*\n📇 Total Contacts: *${participants.length}*\n\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙲𝙷𝙼𝙰 𝙼𝙳`
+      caption: `✅ *Contacts Exported Successfully!*\n👥 Group: *${subject}*\n📇 Total Contacts: *${participants.length}*\n\n> *Powered by © Naruto MD*`
     }, { quoted: msg });
 
     // ✅ Cleanup temp file
@@ -3364,7 +3359,7 @@ case 'font': {
     // ?? Load bot name dynamically
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || 'NARUTO MINI BOT AI';
+    let botName = cfg.botName || '© Naruto MD';
 
     // 🔹 Fake contact for Meta AI mention
     const botMention = {
@@ -3398,7 +3393,7 @@ END:VCARD`
 
     if (!text) {
         return await socket.sendMessage(sender, {
-            text: `❎ *Please provide text to convert into fancy fonts.*\n\n🍀 *Example:* \`.font Naruto \``
+            text: `❎ *Please provide text to convert into fancy fonts.*\n\n📌 *Example:* \`.font SENU\``
         }, { quoted: botMention });
     }
 
@@ -3416,7 +3411,7 @@ END:VCARD`
             .map(font => `*${font.name}:*\n${font.result}`)
             .join("\n\n");
 
-        const finalMessage = `🎨 *Fancy Fonts Converter*\n\n${fontList}\n\n_© ${botName}_`;
+        const finalMessage = `🎨 *Fancy Fonts Converter*\n\n${fontList}\n\n_*© ${botName}*_`;
 
         await socket.sendMessage(sender, {
             text: finalMessage
@@ -3442,7 +3437,7 @@ case 'mfdl': {
         // ✅ Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // ✅ Fake Meta contact message (like Facebook style)
         const shonux = {
@@ -3496,7 +3491,7 @@ END:VCARD`
                         `🌐 *From:* ${result.from}\n` +
                         `📅 *Date:* ${result.date}\n` +
                         `🕑 *Time:* ${result.time}\n\n` +
-                        `📡 Powered By ${botName}`;
+                        `✅ Downloaded by ${botName}`;
 
         // 🔹 Send file automatically (document type for .zip etc.)
         await socket.sendMessage(sender, {
@@ -3512,7 +3507,7 @@ END:VCARD`
         // ✅ In catch also send Meta mention style
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         const shonux = {
             key: {
@@ -3549,7 +3544,7 @@ case 'apkfind': {
         // ✅ Load bot name dynamically
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         // ✅ Fake Meta contact message
         const shonux = {
@@ -3597,7 +3592,7 @@ END:VCARD`
         data.result.slice(0, 20).forEach((item, idx) => {
             message += `*${idx + 1}.* ${item.name}\n➡️ ID: \`${item.id}\`\n\n`;
         });
-        message += `_Powered by ${botName}_`;
+        message += `_*© Powered by ${botName}*_`;
 
         // 🔹 Send results
         await socket.sendMessage(sender, {
@@ -3614,7 +3609,7 @@ END:VCARD`
 
         const sanitized = (number || '').replace(/[^0-9]/g, '');
         let cfg = await loadUserConfigFromMongo(sanitized) || {};
-        let botName = cfg.botName || 'NARUTO MINI BOT AI';
+        let botName = cfg.botName || '© Naruto MD';
 
         const shonux = {
             key: {
@@ -3648,7 +3643,7 @@ case 'xvnew': {
         const text = (msg.message.conversation || msg.message.extendedTextMessage?.text || '').trim();
         const query = text.split(" ").slice(1).join(" ").trim();
 
-        if (!query) return await socket.sendMessage(sender, { text: '*🚫 Please provide a search query.\nExample: .xv mia*' }, { quoted: msg });
+        if (!query) return await socket.sendMessage(sender, { text: '🚫 Please provide a search query.\nExample: .xv mia' }, { quoted: msg });
 
         // 1️⃣ Send searching message
         await socket.sendMessage(sender, { text: '*⏳ Searching XVideos...*' }, { quoted: msg });
@@ -3687,7 +3682,7 @@ case 'xvselect': {
 
         const links = global.xvCache?.[sender];
         if (!links || isNaN(selection) || selection < 1 || selection > links.length) {
-            return await socket.sendMessage(sender, { text: '*🚫 Invalid selection number.*' }, { quoted: msg });
+            return await socket.sendMessage(sender, { text: '🚫 Invalid selection number.' }, { quoted: msg });
         }
 
         const videoUrl = links[selection - 1];
@@ -3724,7 +3719,7 @@ case 'newslist': {
     if (!docs || docs.length === 0) {
       let userCfg = {};
       try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-      const title = userCfg.botName || 'NARUTO MINI BOT AI';
+      const title = userCfg.botName || '© Naruto MD';
       const shonux = {
           key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_NEWSLIST" },
           message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -3739,7 +3734,7 @@ case 'newslist': {
 
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'SENU MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_NEWSLIST2" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -3750,7 +3745,7 @@ case 'newslist': {
     console.error('newslist error', e);
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_NEWSLIST3" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -3769,7 +3764,7 @@ case 'cid': {
     // ✅ Dynamic botName load
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || 'NARUTO MINI BOT AI';
+    let botName = cfg.botName || '© Naruto MD';
 
     // ✅ Fake Meta AI vCard (for quoted msg)
     const shonux = {
@@ -3799,7 +3794,7 @@ END:VCARD`
     // Check if link is provided
     if (!channelLink) {
         return await socket.sendMessage(sender, {
-            text: '❎ Please provide a WhatsApp Channel link.\n\n🍀 *Example:* .cid https://whatsapp.com/channel/123456789'
+            text: '❎ Please provide a WhatsApp Channel link.\n\n☘️ *Example:* .cid https://whatsapp.com/channel/123456789'
         }, { quoted: shonux });
     }
 
@@ -3830,14 +3825,14 @@ END:VCARD`
 
         // Format details
         const infoText = `
-📡 *WhatsApp Channel Info* 📡
+📡 *WhatsApp Channel Info*
 
 🆔 *ID:* ${metadata.id}
-📌 *Name:* ${metadata.name}
+☘️ *Name:* ${metadata.name}
 👥 *Followers:* ${metadata.subscribers?.toLocaleString() || 'N/A'}
 📅 *Created on:* ${metadata.creation_time ? new Date(metadata.creation_time * 1000).toLocaleString("si-LK") : 'Unknown'}
 
-_ Powered By ${botName}_
+_© Powered by ${botName}_
 `;
 
         // Send preview if available
@@ -3870,19 +3865,19 @@ case 'owner': {
       'VERSION:3.0\n' +
       'FN:SENU\n' + // Name
       'ORG:WhatsApp Bot Developer;\n' + // Organization
-      'TITLE:Founder & CEO of Naruto Md Mini Bot;\n' + // Title / Role
-      'EMAIL;type=INTERNET:naruto2008@gmail.com\n' + // Email
-      'ADR;type=WORK:;;Ratnapura;;Sri Lanka\n' + // Address
+      'TITLE:Founder & 𝘕𝘢𝘳𝘶𝘵𝘰 𝘔𝘥 𝘔𝘪𝘯𝘪 𝘉𝘰𝘵;\n' + // Title / Role
+      'EMAIL;type=INTERNET:senuth2008@gmail.com\n' + // Email
+      'ADR;type=WORK:;;Colombo;;Sri Lanka\n' + // Address
       'URL:https://github.com\n' + // Website
       'TEL;type=CELL;type=VOICE;waid=94702529242\n' + // WhatsApp Number
-      'TEL;type=CELL;type=VOICE;waid=94705629091\n' + // Second Number (Owner)
+      'TEL;type=CELL;type=VOICE;waid=94702529242\n' + // Second Number (Owner)
       'END:VCARD';
 
     await conn.sendMessage(
       m.chat,
       {
         contacts: {
-          displayName: 'SENU',
+          displayName: '© Naruto MD',
           contacts: [{ vcard }]
         }
       },
@@ -3900,21 +3895,21 @@ case 'addadmin': {
   if (!args || args.length === 0) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADDADMIN" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
     };
 
-    return await socket.sendMessage(sender, { text: '*❗ Provide a jid or number to add as admin\nExample: .addadmin 9477xxxxxxx*' }, { quoted: shonux });
+    return await socket.sendMessage(sender, { text: '❗ Provide a jid or number to add as admin\nExample: .addadmin 9477xxxxxxx' }, { quoted: shonux });
   }
 
   const jidOr = args[0].trim();
   if (!isOwner) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADDADMIN2" },
@@ -3929,7 +3924,7 @@ case 'addadmin': {
 
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADDADMIN3" },
@@ -3941,7 +3936,7 @@ case 'addadmin': {
     console.error('addadmin error', e);
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
         key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADDADMIN4" },
         message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -3984,12 +3979,12 @@ case 'tagall': {
       message: { contactMessage: { displayName: botName, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${botName};;;;\nFN:${botName}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
     };
 
-    let caption = `*╭───❰📛 Group Announcement❱───╮*\n`;
-    caption += `*│ 🍀 Group:* ${groupName}\n`;
-    caption += `*│ 👥 Members:* ${totalMembers}\n`;
-    caption += `*│ 💬 Message:* ${text}\n`;
+    let caption = `╭───❰ *📛 Group Announcement* ❱───╮\n`;
+    caption += `│ 📌 *Group:* ${groupName}\n`;
+    caption += `│ 👥 *Members:* ${totalMembers}\n`;
+    caption += `│ 💬 *Message:* ${text}\n`;
     caption += `╰────────────────────────────╯\n\n`;
-    caption += `🗣️ *Mentioning all members below:*\n\n`;
+    caption += `☘️ *Mentioning all members below:*\n\n`;
     for (const m of participants) {
       const id = (m.id || m.jid);
       if (!id) continue;
@@ -4022,7 +4017,7 @@ case 'instagram': {
     if (!q) {
       await socket.sendMessage(sender, { 
         text: '*🚫 Please provide an Instagram post/reel link.*',
-        buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📋 MENU' }, type: 1 }]
+        buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }]
       });
       return;
     }
@@ -4042,7 +4037,7 @@ case 'instagram': {
     // 🔹 Load session bot name
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     let cfg = await loadUserConfigFromMongo(sanitized) || {};
-    let botName = cfg.botName || 'NARUTO MINI BOT AI';
+    let botName = cfg.botName || '© Naruto MD';
 
     // 🔹 Meta style fake contact
     const shonux = {
@@ -4093,7 +4088,7 @@ END:VCARD`
     // Caption (Dynamic Bot Name)
     const titleText = `*📸 ${botName} INSTAGRAM DOWNLOADER*`;
     const content = `┏━━━━━━━━━━━━━━━━\n` +
-                    `┃📌 \`Source\` : Instagram\n` +
+                    `┃☘️ \`Source\` : Instagram\n` +
                     `┃📹 \`Type\` : Video/Reel\n` +
                     `┗━━━━━━━━━━━━━━━━`;
 
@@ -4117,7 +4112,7 @@ END:VCARD`
     console.error("Error in Instagram downloader:", err);
     await socket.sendMessage(sender, { 
       text: '*❌ Internal Error. Please try again later.*',
-      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘉𝘰𝘵 𝘐𝘯𝘧𝘰' }, type: 1 }]
+      buttons: [{ buttonId: `${config.PREFIX}menu`, buttonText: { displayText: '📄 𝘔𝘦𝘯𝘶' }, type: 1 }]
     });
   }
   break;
@@ -4145,7 +4140,7 @@ case 'online': {
       break;
     }
 
-    try { await socket.sendMessage(sender, { text: '*🔄 Scanning for online members... please wait ~15 seconds*' }, { quoted: msg }); } catch(e){}
+    try { await socket.sendMessage(sender, { text: '🔄 Scanning for online members... please wait ~15 seconds' }, { quoted: msg }); } catch(e){}
 
     const participants = (groupMeta.participants || []).map(p => p.id);
     const onlineSet = new Set();
@@ -4211,7 +4206,7 @@ case 'deladmin': {
   if (!args || args.length === 0) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_DELADMIN1" },
@@ -4225,7 +4220,7 @@ case 'deladmin': {
   if (!isOwner) {
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_DELADMIN2" },
@@ -4240,7 +4235,7 @@ case 'deladmin': {
 
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_DELADMIN3" },
@@ -4252,7 +4247,7 @@ case 'deladmin': {
     console.error('deladmin error', e);
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_DELADMIN4" },
       message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -4268,7 +4263,7 @@ case 'admins': {
     const list = await loadAdminsFromMongo();
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
 
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADMINS" },
@@ -4279,7 +4274,7 @@ case 'admins': {
       return await socket.sendMessage(sender, { text: 'No admins configured.' }, { quoted: shonux });
     }
 
-    let txt = '*🗣️ Admins:*\n\n';
+    let txt = '*🥷 Admins:*\n\n';
     for (const a of list) txt += `• ${a}\n`;
 
     await socket.sendMessage(sender, { text: txt }, { quoted: shonux });
@@ -4287,7 +4282,7 @@ case 'admins': {
     console.error('admins error', e);
     let userCfg = {};
     try { if (number && typeof loadUserConfigFromMongo === 'function') userCfg = await loadUserConfigFromMongo((number || '').replace(/[^0-9]/g, '')) || {}; } catch(e){ userCfg = {}; }
-    const title = userCfg.botName || 'NARUTO MINI BOT AI';
+    const title = userCfg.botName || '© Naruto MD';
     const shonux = {
       key: { remoteJid: "status@broadcast", participant: "0@s.whatsapp.net", fromMe: false, id: "META_AI_FAKE_ID_ADMINS2" },
       message: { contactMessage: { displayName: title, vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${title};;;;\nFN:${title}\nORG:Meta Platforms\nTEL;type=CELL;type=VOICE;waid=13135550002:+1 313 555 0002\nEND:VCARD` } }
@@ -4359,7 +4354,7 @@ case 'setlogo': {
 case 'jid': {
     const sanitized = (number || '').replace(/[^0-9]/g, '');
     const cfg = await loadUserConfigFromMongo(sanitized) || {};
-    const botName = cfg.botName || 'NARUTO MINI BOT AI'; // dynamic bot name
+    const botName = cfg.botName || '© Naruto MD'; // dynamic bot name
 
     const userNumber = sender.split('@')[0]; 
 
@@ -4413,7 +4408,7 @@ case 'block': {
 
     if (!targetJid) {
       try { await socket.sendMessage(sender, { react: { text: "❌", key: msg.key } }); } catch(e){}
-      await socket.sendMessage(sender, { text: '*❗ කරුණාකර reply කරන හෝ mention කරන හෝ number එක යොදන්න. උදාහරණය: .block 9477xxxxxxx*' }, { quoted: msg });
+      await socket.sendMessage(sender, { text: '❗ කරුණාකර reply කරන හෝ mention කරන හෝ number එක යොදන්න. උදාහරණය: .block 9477xxxxxxx' }, { quoted: msg });
       break;
     }
 
@@ -4648,7 +4643,7 @@ async function deleteSessionAndCleanup(number, socketInstance) {
     try { await removeNumberFromMongo(sanitized); } catch(e){}
     try {
       const ownerJid = `${config.OWNER_NUMBER.replace(/[^0-9]/g,'')}@s.whatsapp.net`;
-      const caption = formatMessage('🗣️ OWNER NOTICE — SESSION REMOVED', `Number: ${sanitized}\nSession removed due to logout.\n\nActive sessions now: ${activeSockets.size}`, BOT_NAME_FANCY);
+      const caption = formatMessage('*🥷 OWNER NOTICE — SESSION REMOVED*', `Number: ${sanitized}\nSession removed due to logout.\n\nActive sessions now: ${activeSockets.size}`, BOT_NAME_FANCY);
       if (socketInstance && socketInstance.sendMessage) await socketInstance.sendMessage(ownerJid, { image: { url: config.RCD_IMAGE_PATH }, caption });
     } catch(e){}
     console.log(`Cleanup completed for ${sanitized}`);
@@ -4766,7 +4761,7 @@ async function EmpirePair(number, res) {
           const useLogo = userConfig.logo || config.RCD_IMAGE_PATH;
 
           const initialCaption = formatMessage(useBotName,
-            `✅ සාර්ථකව සම්බන්ධ වෙනු ලැබිය!\n\n🔢 අංකය: ${sanitizedNumber}\n🕒 සම්බන්ධ වීමට: කිහිප විනාඩි කිහිපයකින් BOT ක්‍රියාත්මක වේ\n\n✅ Successfully connected!\n\n🔢 Number: ${sanitizedNumber}\n🕒 Connecting: Bot will become active in a few seconds`,
+            `*✅ 𝘕𝘢𝘳𝘶𝘵𝘰 𝘔𝘥 𝘊𝘰𝘯𝘯𝘦𝘤𝘵𝘦𝘥 𝘚𝘶𝘤𝘤𝘦𝘴𝘴𝘧𝘶𝘭𝘭𝘺*\n\n*🔢 𝘊𝘩𝘢𝘵 𝘕𝘣:*  ${sanitizedNumber}\n*🕒 𝘛𝘰 𝘊𝘰𝘯𝘯𝘦𝘤𝘵: 𝘉𝘰𝘵 𝘞𝘪𝘭𝘭 𝘉𝘦 𝘜𝘱 𝘈𝘯𝘥 𝘙𝘶𝘯𝘯𝘪𝘯𝘨 𝘐𝘯 𝘈 𝘍𝘦𝘸 𝘔𝘪𝘯𝘶𝘵𝘦𝘴*\n\n✅ Successfully connected!\n\n🔢 Number: ${sanitizedNumber}\n*🕒 Connecting: Bot will become active in a few seconds*`,
             useBotName
           );
 
@@ -4791,7 +4786,7 @@ async function EmpirePair(number, res) {
           await delay(4000);
 
           const updatedCaption = formatMessage(useBotName,
-            `✅ සාර්ථකව සම්බන්ධ වී, දැන් ක්‍රියාත්මකයි!\n\n🔢 අංකය: ${sanitizedNumber}\n🩵 තත්ත්වය: ${groupStatus}\n🕒 සම්බන්ධ විය: ${getSriLankaTimestamp()}\n\n---\n\n✅ Successfully connected and ACTIVE!\n\n🔢 Number: ${sanitizedNumber}\n🩵 Status: ${groupStatus}\n🕒 Connected at: ${getSriLankaTimestamp()}`,
+            `*✅ 𝘊𝘰𝘯𝘯𝘦𝘤𝘵𝘦𝘥 𝘚𝘶𝘤𝘤𝘦𝘴𝘴𝘧𝘶𝘭𝘭𝘺,𝘕𝘰𝘸 𝘈𝘤𝘵𝘪𝘷𝘦 ❕*\n\n*🔢 𝘊𝘩𝘢𝘵 𝘕𝘣:* ${sanitizedNumber}\n*📡 Condition:* ${groupStatus}\n*🕒 𝘊𝘰𝘯𝘯𝘦𝘤𝘵𝘦𝘥*: ${getSriLankaTimestamp()}`,
             useBotName
           );
 
@@ -4927,7 +4922,7 @@ router.get('/active', (req, res) => {
 
 
 router.get('/ping', (req, res) => {
-  res.status(200).send({ status: 'active', botName: BOT_NAME_FANCY, message: 'NARUTO  FREE BOT', activesession: activeSockets.size });
+  res.status(200).send({ status: 'active', botName: BOT_NAME_FANCY, message: '🍬 𝘕𝘢𝘳𝘶𝘵𝘰 𝘍𝘳𝘦𝘦 𝘉𝘰𝘵', activesession: activeSockets.size });
 });
 
 
@@ -5101,7 +5096,7 @@ process.on('exit', () => {
 
 process.on('uncaughtException', (err) => {
   console.error('Uncaught exception:', err);
-  try { exec(`pm2.restart ${process.env.PM2_NAME || 'SENU-MINI-main'}`); } catch(e) { console.error('Failed to restart pm2:', e); }
+  try { exec(`pm2.restart ${process.env.PM2_NAME || '© Naruto MD'}`); } catch(e) { console.error('Failed to restart pm2:', e); }
 });
 
 
